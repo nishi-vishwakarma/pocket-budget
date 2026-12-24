@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket Budget · Reports</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">Pocket Budget</a>
+    <nav>
+      <a href="./">Expenses</a>
+      <a href="reports.html" class="active">Reports</a>
+      <a href="budgets.html">Budgets</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="card">
+      <div class="list-head">
+        <h1>Where the money went</h1>
+        <input type="month" id="month" aria-label="Month">
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="label">Spent</span><strong id="spent">0.00</strong></div>
+        <div class="stat"><span class="label">Budgeted</span><strong id="budgeted">0.00</strong></div>
+        <div class="stat"><span class="label">Left</span><strong id="left">0.00</strong></div>
+      </div>
+      <p id="warning" class="warning" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>By category</h2>
+      <div id="category-bars" class="bars"></div>
+      <p id="no-data" class="muted" hidden>Nothing spent this month yet.</p>
+    </section>
+
+    <section class="card">
+      <h2>Last months</h2>
+      <div id="month-bars" class="columns"></div>
+    </section>
+  </main>
+
+  <script src="js/format.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

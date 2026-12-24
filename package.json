@@ -1,0 +1,14 @@
+{
+  "name": "pocket-budget",
+  "version": "1.0.0",
+  "description": "Track spending by category, set monthly budgets and see where the money goes. No dependencies.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

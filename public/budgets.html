@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket Budget · Budgets</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">Pocket Budget</a>
+    <nav>
+      <a href="./">Expenses</a>
+      <a href="reports.html">Reports</a>
+      <a href="budgets.html" class="active">Budgets</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="card">
+      <h1>Monthly budgets</h1>
+      <p class="muted">How much you want to spend each month per category. Leave it at 0 for no budget.</p>
+      <form id="budget-form">
+        <div id="budget-fields" class="budget-fields"></div>
+        <button type="submit">Save budgets</button>
+      </form>
+      <p id="budget-message" class="message" role="status"></p>
+    </section>
+  </main>
+
+  <script src="js/format.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/budgets.js"></script>
+</body>
+</html>

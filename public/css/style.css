@@ -1,0 +1,115 @@
+:root {
+  --bg: #f3f5f9;
+  --card: #ffffff;
+  --text: #1d2433;
+  --muted: #667085;
+  --line: #e6e9f0;
+  --brand: #3b5bdb;
+  --brand-dark: #2f4ac0;
+  --ok: #2b8a3e;
+  --close: #e8a400;
+  --over: #d6336c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--brand); text-decoration: none; }
+nav a {
+  margin-left: 18px;
+  color: var(--muted);
+  text-decoration: none;
+  padding-bottom: 4px;
+}
+nav a.active { color: var(--text); border-bottom: 2px solid var(--brand); }
+
+/* Layout */
+.page { max-width: 860px; margin: 24px auto; padding: 0 16px; display: grid; gap: 18px; }
+.card { background: var(--card); border-radius: 12px; padding: 22px; box-shadow: 0 2px 10px rgba(29, 36, 51, 0.06); }
+h1 { margin: 0 0 14px; font-size: 1.35rem; }
+h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.muted { color: var(--muted); }
+.list-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.list-head h1, .list-head h2 { margin: 0; }
+
+/* Forms */
+.grid-form { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 10px; align-items: end; }
+label { display: grid; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+input, select {
+  padding: 9px 10px;
+  border: 1px solid #cfd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fff;
+  color: var(--text);
+}
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+button:hover { background: var(--brand-dark); }
+.filters { display: flex; gap: 8px; }
+.message { min-height: 1.2em; margin: 10px 0 0; font-size: 0.9rem; }
+.message.error { color: var(--over); }
+.message.ok { color: var(--ok); }
+
+/* Expense table */
+table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--line); }
+th { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pill { font-size: 0.8rem; padding: 2px 8px; border-radius: 999px; background: #edf2ff; color: var(--brand-dark); }
+.remove { background: transparent; color: var(--muted); padding: 2px 8px; }
+.remove:hover { background: #fde8ef; color: var(--over); }
+.total { text-align: right; margin: 14px 0 0; }
+
+/* Reports */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.stat { background: var(--bg); border-radius: 10px; padding: 14px; display: grid; gap: 4px; }
+.stat .label { font-size: 0.8rem; color: var(--muted); }
+.stat strong { font-size: 1.3rem; }
+.warning { margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; background: #fde8ef; color: var(--over); }
+
+.bars { display: grid; gap: 14px; }
+.bar-row { display: grid; gap: 6px; }
+.bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; }
+.bar-track { height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--brand); }
+.bar-fill.ok { background: var(--ok); }
+.bar-fill.close { background: var(--close); }
+.bar-fill.over { background: var(--over); }
+
+.columns { display: flex; align-items: flex-end; gap: 14px; height: 180px; padding-top: 10px; }
+.column { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+.column .fill { width: 100%; max-width: 56px; background: var(--brand); border-radius: 6px 6px 0 0; min-height: 2px; }
+.column .value { font-size: 0.8rem; }
+.column .name { font-size: 0.8rem; color: var(--muted); }
+
+/* Budgets */
+.budget-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+
+@media (max-width: 680px) {
+  .grid-form { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  nav a { margin-left: 10px; }
+}
