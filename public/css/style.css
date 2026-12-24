@@ -81,6 +81,10 @@ th { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
 .pill { font-size: 0.8rem; padding: 2px 8px; border-radius: 999px; background: #edf2ff; color: var(--brand-dark); }
 .remove { background: transparent; color: var(--muted); padding: 2px 8px; }
 .remove:hover { background: #fde8ef; color: var(--over); }
+.edit { background: transparent; color: var(--muted); padding: 2px 8px; }
+.edit:hover { background: #edf2ff; color: var(--brand-dark); }
+.row-actions { display: flex; gap: 4px; justify-content: flex-end; }
+.row-edit input, .row-edit select { width: 100%; padding: 6px 8px; font-size: 0.9rem; }
 .total { text-align: right; margin: 14px 0 0; }
 
 /* Reports */
