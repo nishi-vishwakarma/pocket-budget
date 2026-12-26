@@ -32,7 +32,7 @@ function cleanExpense(input) {
   if (typeof rawAmount !== 'number' && typeof rawAmount !== 'string') {
     throw new ValidationError('The amount must be a number, like 12.50');
   }
-  if (!Number.isFinite(amount)) throw new ValidationError('The amount must be a number, like 12.50');
+  if (!Number.isFinite(amount)) throw new ValidationError('The amount must be a number more than 0, like 12.50');
   if (amount <= 0) throw new ValidationError('The amount must be more than 0');
   if (amount > 1_000_000) throw new ValidationError('The amount is too large');
   if (!CATEGORIES.includes(category)) throw new ValidationError(`Pick a category: ${CATEGORIES.join(', ')}`);
