@@ -75,8 +75,16 @@ function createStore({ file = null, seed = true } = {}) {
     },
     setBudget(category, amount) {
       if (!CATEGORIES.includes(category)) throw new ValidationError('Unknown category');
+      if (amount === undefined || amount === null || String(amount).trim() === '') {
+        throw new ValidationError('Enter a budget amount');
+      }
+      if (typeof amount !== 'number' && typeof amount !== 'string') {
+        throw new ValidationError('The budget must be a number, like 200');
+      }
       const value = Number(amount);
-      if (!Number.isFinite(value) || value < 0) throw new ValidationError('The budget must be 0 or more');
+      if (!Number.isFinite(value)) throw new ValidationError('The budget must be a number, like 200');
+      if (value < 0) throw new ValidationError('The budget must be 0 or more');
+      if (value > 1_000_000) throw new ValidationError('The budget is too large');
       if (value === 0) delete data.budgets[category];
       else data.budgets[category] = Math.round(value * 100) / 100;
       save();
