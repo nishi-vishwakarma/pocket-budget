@@ -49,6 +49,8 @@
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    message.textContent = '';
+    message.className = 'message';
     const data = Object.fromEntries(new FormData(form));
     try {
       const added = await api('expenses', { method: 'POST', body: data });
@@ -57,7 +59,7 @@
       form.date.value = fmt.today();
       loadExpenses();
     } catch (err) {
-      show(err.message, 'error');
+      show(err.message || 'Could not add the expense', 'error');
     }
   });
 

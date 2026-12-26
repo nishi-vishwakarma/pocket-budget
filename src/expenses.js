@@ -12,16 +12,31 @@ function isValidDate(text) {
 
 // Checks the fields sent by the page and returns a clean expense (without an id).
 function cleanExpense(input) {
-  const title = String(input.title ?? '').trim();
-  const amount = Number(input.amount);
-  const category = String(input.category ?? '');
-  const date = String(input.date ?? '');
+  const data = input && typeof input === 'object' ? input : {};
+  const rawTitle = data.title;
+  const rawAmount = data.amount;
+  const rawCategory = data.category;
+  const rawDate = data.date;
+
+  const title = String(rawTitle ?? '').trim();
+  const amountText = String(rawAmount ?? '').trim();
+  const amount = Number(amountText);
+  const category = String(rawCategory ?? '');
+  const date = String(rawDate ?? '');
 
   if (!title) throw new ValidationError('Give the expense a name');
   if (title.length > 80) throw new ValidationError('Keep the name under 80 characters');
-  if (!Number.isFinite(amount) || amount <= 0) throw new ValidationError('The amount must be more than 0');
+  if (rawAmount === undefined || rawAmount === null || amountText === '') {
+    throw new ValidationError('Enter an amount');
+  }
+  if (typeof rawAmount !== 'number' && typeof rawAmount !== 'string') {
+    throw new ValidationError('The amount must be a number, like 12.50');
+  }
+  if (!Number.isFinite(amount)) throw new ValidationError('The amount must be a number more than 0, like 12.50');
+  if (amount <= 0) throw new ValidationError('The amount must be more than 0');
   if (amount > 1_000_000) throw new ValidationError('The amount is too large');
   if (!CATEGORIES.includes(category)) throw new ValidationError(`Pick a category: ${CATEGORIES.join(', ')}`);
+  if (!date) throw new ValidationError('Pick a date');
   if (!isValidDate(date)) throw new ValidationError('Pick a valid date');
 
   return { title, amount: Math.round(amount * 100) / 100, category, date };
